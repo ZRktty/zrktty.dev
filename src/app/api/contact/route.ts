@@ -93,7 +93,9 @@ export async function POST(request: Request) {
       // in Reply-To, so hitting reply answers them rather than this mailbox.
       from: `${CONTACT_FROM_NAME} <${credentials.user}>`,
       to: destination,
-      replyTo: `${name} <${email}>`,
+      // Passed as parts, not one string: nodemailer drops the whole header when a name
+      // contains something address-like, such as a second email or an open bracket.
+      replyTo: { name, address: email },
       subject: `${CONTACT_SUBJECT_PREFIX} ${name}`,
       text: `${message}\n\n—\n${name} <${email}>`,
     })
