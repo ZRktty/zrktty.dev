@@ -6,6 +6,7 @@ import { SimilarPostNav } from '@/components/Blog/SimilarPostNav'
 import { RenderBodyContent } from '@/components/RenderBodyContent'
 import { TechTag } from '@/components/shared/TechTag'
 import { HERO_IMAGE_HEIGHT, HERO_IMAGE_WIDTH } from '@/constants'
+import { buildPageMetadata, toMetaDescription } from '@/lib/seo'
 import { client } from '@/sanity/client'
 import {
   POST_DETAIL_QUERY,
@@ -32,7 +33,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await client.fetch<BlogPostDetail | null>(POST_DETAIL_QUERY, { slug }, fetchOptions)
   if (!post) return {}
-  return { title: post.title }
+  return buildPageMetadata({
+    path: `/blog/${slug}`,
+    title: post.title,
+    description: toMetaDescription(post.excerpt),
+    article: { publishedTime: post.publishedAt ?? undefined, modifiedTime: post._updatedAt },
+  })
 }
 
 export default async function BlogPostPage({ params }: Props) {

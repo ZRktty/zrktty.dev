@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import { buildPageMetadata } from '@/lib/seo'
 import { client } from '@/sanity/client'
 import { NEXT_PROJECT_QUERY, PROJECT_QUERY, PROJECTS_SLUGS_QUERY } from '@/sanity/queries'
 import type { Project } from '@/sanity/types'
@@ -28,10 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = await client.fetch<Project | null>(PROJECT_QUERY, { slug }, fetchOptions)
   if (!project) return {}
-  return {
+  return buildPageMetadata({
+    path: `/projects/${slug}`,
     title: project.title,
     description: project.shortDescription,
-  }
+  })
 }
 
 export default async function ProjectDetailPage({ params }: Props) {

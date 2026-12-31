@@ -3,10 +3,13 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { ibmPLexSans, ibmPlexMono, jetBrainsMono, spaceGrotesk } from '@/app/fonts'
 import ThemeProvider from '@/components/ThemeProvider'
+import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/constants/site'
 
 export const metadata: Metadata = {
-  title: 'Zoltan Rakottyai - Software Engineer & Web Developer',
-  description: 'Personal website of Zoltan Rakottyai',
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${AUTHOR_NAME}` },
+  description: SITE_DESCRIPTION,
+  // No canonical here: child routes would inherit it and all point to the homepage.
 }
 
 // ${jetBrainsMono.className} `${ibmPLexSans.variable}

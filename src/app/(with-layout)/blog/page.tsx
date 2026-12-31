@@ -1,7 +1,15 @@
 import BlogArchiveClient from '@/components/Blog/BlogArchiveClient'
+import { buildPageMetadata } from '@/lib/seo'
 import { client } from '@/sanity/client'
 import { BLOG_CATEGORIES_QUERY, POSTS_QUERY } from '@/sanity/queries'
 import type { BlogPost } from '@/types'
+
+export const metadata = buildPageMetadata({
+  path: '/blog',
+  title: 'Next.js, Node.js & Sanity Notes',
+  description:
+    'Engineering notes on Next.js, Sanity content modelling, frontend architecture and the tools behind this site.',
+})
 
 const options = { next: { revalidate: 30 } }
 
