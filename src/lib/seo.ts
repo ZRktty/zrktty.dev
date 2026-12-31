@@ -15,6 +15,11 @@ interface PageMetadataInput {
   /** Without the author name, which the root layout's title template appends. */
   title?: string
   description?: string
+  /**
+   * True for routes with their own opengraph-image file. Next.js ignores that file when
+   * `openGraph.images` is set, so the default image must be left out.
+   */
+  hasOwnShareImage?: boolean
   /** Set for blog posts only. */
   article?: { publishedTime?: string; modifiedTime?: string }
 }
@@ -27,6 +32,7 @@ export function buildPageMetadata({
   path,
   title,
   description = SITE_DESCRIPTION,
+  hasOwnShareImage = false,
   article,
 }: PageMetadataInput): Metadata {
   const shared = {
@@ -35,7 +41,7 @@ export function buildPageMetadata({
     url: path,
     siteName: SITE_NAME,
     locale: SITE_LOCALE,
-    images: [DEFAULT_SHARE_IMAGE_PATH],
+    ...(!hasOwnShareImage && { images: [DEFAULT_SHARE_IMAGE_PATH] }),
   }
 
   return {
