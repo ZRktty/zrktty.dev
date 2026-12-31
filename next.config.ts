@@ -2,6 +2,9 @@ import { withBotId } from 'botid/next/config'
 import type { NextConfig } from 'next'
 
 const SANITY_IMAGE_HOST = 'cdn.sanity.io'
+// Limits image optimisation to this project's own uploads. The host is shared by every
+// Sanity project, so allowing all of it would let anyone feed files to the optimiser.
+const SANITY_IMAGE_PATH = `/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}/${process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'}/**`
 // Dev-only: @vercel/analytics pulls its debug build from this host. In production it
 // serves the real script from same-origin /_vercel/insights/script.js instead.
 const VERCEL_ANALYTICS_DEBUG_HOST = 'https://va.vercel-scripts.com'
@@ -51,7 +54,7 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: SANITY_IMAGE_HOST,
         port: '',
-        pathname: '/**',
+        pathname: SANITY_IMAGE_PATH,
       },
     ],
   },
