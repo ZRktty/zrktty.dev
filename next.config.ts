@@ -48,6 +48,11 @@ const FRAME_OPTIONS_POLICY = 'DENY'
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Pin the workspace root to this repo. Otherwise Next infers it from lockfiles, and
+  // a stray one in a parent folder makes it pick that folder instead.
+  turbopack: {
+    root: __dirname,
+  },
   images: {
     remotePatterns: [
       {

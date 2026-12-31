@@ -24,9 +24,11 @@ export const POST_SLUGS_QUERY = `*[_type == "post" && defined(slug.current)] { "
 
 export const POST_DETAIL_QUERY = `*[_type == "post" && slug.current == $slug][0] {
   _id,
+  _updatedAt,
   title,
   slug,
   publishedAt,
+  "excerpt": pt::text(body),
   mainImage,
   "body": body[] {
     ...,
@@ -53,6 +55,13 @@ export const SIMILAR_POSTS_BY_CATEGORY_QUERY = `*[
   publishedAt,
   "categories": categories[]->{ _id, title },
   mainImage
+}`
+
+/** Pages for the sitemap. The client sends no token, so drafts are never returned. */
+export const SITEMAP_QUERY = `*[_type in ["post", "project"] && defined(slug.current)] {
+  "type": _type,
+  "slug": slug.current,
+  _updatedAt
 }`
 
 export const EXPERIENCE_QUERY = `*[_type == "experience"] | order(order asc) {

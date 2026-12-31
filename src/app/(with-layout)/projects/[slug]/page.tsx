@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import { buildPageMetadata } from '@/lib/seo'
 import { client } from '@/sanity/client'
 import { NEXT_PROJECT_QUERY, PROJECT_QUERY, PROJECTS_SLUGS_QUERY } from '@/sanity/queries'
 import type { Project } from '@/sanity/types'
 
+const NPM_URL_PREFIX = 'https://www.npmjs.com/'
 const fetchOptions = { next: { revalidate: 60 } }
 
 import { NextProjectNav } from '@/components/projects/NextProjectNav'
@@ -28,10 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = await client.fetch<Project | null>(PROJECT_QUERY, { slug }, fetchOptions)
   if (!project) return {}
-  return {
+  return buildPageMetadata({
+    path: `/projects/${slug}`,
     title: project.title,
     description: project.shortDescription,
-  }
+    hasOwnShareImage: true,
+  })
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
@@ -81,7 +85,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   // TODO(a11y): bg-green-600 text-white fails WCAG AA at this size — consider green-700/green-800 in light mode
                   className="font-jetbrains-mono text-[11px] tracking-widest uppercase bg-green-600 dark:bg-ink-accent text-white dark:text-ink-bg px-6 py-3 rounded-none hover:opacity-90 transition-opacity"
                 >
-                  Live Demo ↗
+                  {project.liveUrl.startsWith(NPM_URL_PREFIX) ? 'Package on npm' : 'Live Demo'} ↗
                 </a>
               )}
               {project.githubUrl && (

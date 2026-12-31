@@ -1,7 +1,15 @@
 import { ExperienceList } from '@/components/experience/ExperienceList'
+import { buildPageMetadata } from '@/lib/seo'
 import { client } from '@/sanity/client'
 import { EXPERIENCE_QUERY } from '@/sanity/queries'
 import type { ExperienceItem } from '@/types'
+
+export const metadata = buildPageMetadata({
+  path: '/experience',
+  title: 'Engineering Experience',
+  description:
+    'Frontend architecture at Job&Talent, financial data tools at BlackRock, mobile commerce at EPAM, and earlier engineering roles.',
+})
 
 export default async function ExperiencePage() {
   const items = await client.fetch<ExperienceItem[]>(
@@ -21,7 +29,7 @@ export default async function ExperiencePage() {
           </span>
         </div>
         <h1 className="mb-4 font-jetbrains-mono text-5xl font-bold uppercase tracking-tight md:text-7xl">
-          <span className="block text-foreground dark:text-white">Engineering</span>
+          <span className="block text-foreground dark:text-white">Engineering</span>{' '}
           <span className="block text-green-600 dark:text-ink-accent">Experience</span>
         </h1>
         <p className="max-w-xl text-base text-muted-foreground dark:text-ink-muted">

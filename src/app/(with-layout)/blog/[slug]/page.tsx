@@ -4,8 +4,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SimilarPostNav } from '@/components/Blog/SimilarPostNav'
 import { RenderBodyContent } from '@/components/RenderBodyContent'
+import { JsonLd } from '@/components/shared/JsonLd'
 import { TechTag } from '@/components/shared/TechTag'
 import { HERO_IMAGE_HEIGHT, HERO_IMAGE_WIDTH } from '@/constants'
+import { buildPageMetadata, toMetaDescription } from '@/lib/seo'
+import { buildBlogPostingJsonLd } from '@/lib/structuredData'
 import { client } from '@/sanity/client'
 import {
   POST_DETAIL_QUERY,
@@ -32,7 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await client.fetch<BlogPostDetail | null>(POST_DETAIL_QUERY, { slug }, fetchOptions)
   if (!post) return {}
-  return { title: post.title }
+  return buildPageMetadata({
+    path: `/blog/${slug}`,
+    title: post.title,
+    description: toMetaDescription(post.excerpt),
+    hasOwnShareImage: true,
+    article: { publishedTime: post.publishedAt ?? undefined, modifiedTime: post._updatedAt },
+  })
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -63,6 +72,15 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <main className="container mx-auto max-w-6xl px-4 md:px-6 py-12 md:py-16">
+      <JsonLd
+        data={buildBlogPostingJsonLd({
+          slug,
+          title: post.title,
+          description: toMetaDescription(post.excerpt),
+          publishedAt: post.publishedAt,
+          updatedAt: post._updatedAt,
+        })}
+      />
       {/* Hero */}
       <section className="flex flex-col gap-8 mb-12 md:mb-16">
         <div className="flex flex-col gap-4">
@@ -119,9 +137,12 @@ export default async function BlogPostPage({ params }: Props) {
               <span className="font-ibm-plex-mono text-xs tracking-widest uppercase text-muted-foreground">
                 Published On
               </span>
-              <span className="font-ibm-plex-mono text-sm text-foreground">
+              <time
+                dateTime={post.publishedAt}
+                className="font-ibm-plex-mono text-sm text-foreground"
+              >
                 {formatPostDate(post.publishedAt)}
-              </span>
+              </time>
             </div>
           )}
           {post.categories && post.categories.length > 0 && (

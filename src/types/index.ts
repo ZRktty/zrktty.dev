@@ -82,6 +82,13 @@ export interface ServiceItem {
   order?: number
 }
 
+/** Shape returned by SITEMAP_QUERY */
+export interface SitemapEntry {
+  type: 'post' | 'project'
+  slug: string
+  _updatedAt: string
+}
+
 /** Minimal shape returned by NEXT_PROJECT_QUERY */
 export interface NextProjectRef {
   title: string
@@ -110,6 +117,9 @@ export interface BlogPostSimilar {
 /** Full shape returned by POST_DETAIL_QUERY — used on the blog post detail page */
 export interface BlogPostDetail {
   _id: string
+  _updatedAt: string
+  /** Full body as plain text; shortened for the meta description */
+  excerpt: string | null
   title: string
   slug: { current: string }
   publishedAt: string | null

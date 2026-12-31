@@ -1,6 +1,8 @@
+import type { Metadata } from 'next'
 import { PaginationNav } from '@/components/projects/PaginationNav'
 import { ProjectsGrid } from '@/components/projects/ProjectsGrid'
 import { PROJECTS_PAGE_SIZE } from '@/constants'
+import { buildPageMetadata } from '@/lib/seo'
 import { client } from '@/sanity/client'
 import { PROJECTS_COUNT_QUERY, PROJECTS_QUERY } from '@/sanity/queries'
 import type { Project } from '@/sanity/types'
@@ -11,9 +13,22 @@ interface Props {
   searchParams: Promise<{ page?: string }>
 }
 
+function parsePage(pageParam: string | undefined): number {
+  return Math.max(1, parseInt(pageParam ?? '1', 10) || 1)
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const page = parsePage((await searchParams).page)
+  return buildPageMetadata({
+    path: page > 1 ? `/projects?page=${page}` : '/projects',
+    title: 'Web Apps & B2B Case Studies',
+    description:
+      'A wholesale catalogue, a therapy booking platform, a gym site and an accent-aware search library: the constraints, decisions and results.',
+  })
+}
+
 export default async function ProjectsPage({ searchParams }: Props) {
-  const { page: pageParam } = await searchParams
-  const page = Math.max(1, parseInt(pageParam ?? '1', 10) || 1)
+  const page = parsePage((await searchParams).page)
   const offset = (page - 1) * PROJECTS_PAGE_SIZE
 
   const [projects, total] = await Promise.all([

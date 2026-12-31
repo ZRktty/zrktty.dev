@@ -39,11 +39,12 @@ export default function PostListItem({ post, index }: Props) {
             {entryNumber}
           </span>
           {post.publishedAt && (
-            <span
+            <time
+              dateTime={post.publishedAt}
               className={`${IBM_MONO} text-sm uppercase tracking-widest text-muted-foreground dark:text-ink-muted`}
             >
               {formatPostDate(post.publishedAt).toUpperCase()}
-            </span>
+            </time>
           )}
           <span className="hidden md:block md:flex-1" />
           {firstCategory && (
