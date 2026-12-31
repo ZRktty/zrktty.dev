@@ -25,7 +25,7 @@ export default function RootLayout({
         className={`${ibmPLexSans.variable} ${ibmPlexMono.variable} ${jetBrainsMono.variable} ${spaceGrotesk.variable} antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <main className="min-h-screen">{children}</main>
+          <div className="min-h-screen">{children}</div>
         </ThemeProvider>
         <Analytics />
       </body>

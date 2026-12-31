@@ -8,7 +8,7 @@ export default function NotFound() {
   const router = useRouter()
 
   return (
-    <div className="min-h-[calc(100vh-200px)] flex flex-col items-center justify-center p-4">
+    <main className="min-h-[calc(100vh-200px)] flex flex-col items-center justify-center p-4">
       <h1 className="text-4xl font-bold mb-4">404</h1>
       <h2 className="text-2xl mb-8">Oops! Page not found</h2>
       <p className="text-muted-foreground text-center max-w-md mb-8">
@@ -20,6 +20,6 @@ export default function NotFound() {
           <Link href="/">Home</Link>
         </Button>
       </div>
-    </div>
+    </main>
   )
 }

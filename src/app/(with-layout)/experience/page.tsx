@@ -29,7 +29,7 @@ export default async function ExperiencePage() {
           </span>
         </div>
         <h1 className="mb-4 font-jetbrains-mono text-5xl font-bold uppercase tracking-tight md:text-7xl">
-          <span className="block text-foreground dark:text-white">Engineering</span>
+          <span className="block text-foreground dark:text-white">Engineering</span>{' '}
           <span className="block text-green-600 dark:text-ink-accent">Experience</span>
         </h1>
         <p className="max-w-xl text-base text-muted-foreground dark:text-ink-muted">
