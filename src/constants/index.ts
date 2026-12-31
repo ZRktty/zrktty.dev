@@ -20,9 +20,6 @@ export const PROJECT_CARD_IMAGE_HEIGHT = 526
 /** Number of projects shown per page on /projects */
 export const PROJECTS_PAGE_SIZE = 10
 
-/** Number of blog posts revealed per "Load Archive" click on /blog */
-export const BLOG_PAGE_SIZE = 10
-
 /** Tailwind md breakpoint in px — matches --breakpoint-md in globals.css */
 export const BREAKPOINT_MD = 768
 
